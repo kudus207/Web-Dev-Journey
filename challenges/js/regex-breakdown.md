@@ -329,3 +329,66 @@ Notice the difference:
 - /ha+/ means h followed by one or more a characters.
 - /(ha)+/ means one or more repetitions of ha.
 Those are two different patterns!
+
+# What is a word boundary? \b
+A word boundary tells regex where a word starts or ends.
+Think of it as saying: "I want to find this word as a separate word, not just these letters inside another word."
+For example:
+const regex = /\bcat\b/;
+- \b before cat means cat must start at a word boundary.
+- \b after cat means cat must end at a word boundary.
+Let's see the difference:
+const regex = /\bcat\b/;
+console.log(regex.test("cat"));       // true
+console.log(regex.test("the cat"));   // true
+console.log(regex.test("catfish"));  // false
+console.log(regex.test("wildcat"));  // false
+console.log(regex.test("cats"));     // false
+Why?
+- "the cat" contains cat as a separate word.
+- "catfish" has extra letters immediately after cat.
+- "wildcat" has letters immediately before cat.
+- "cats" has an extra letter after cat.
+# Important: A word boundary isn't a space. It marks the point where a word character (letters, digits, or underscore) meets a non-word character or the beginning/end of a string.
+\b checks whether a word starts or ends at a boundary between a word character and a non-word character, or at the beginning or end of a string.
+Remember:
+- Word characters (\w): letters, digits and underscore.
+- Non-word characters (\W): spaces, punctuation and symbols.
+
+# The dot .
+In regex, a dot (.) matches almost any single character, except line terminators by default.
+For example:
+const regex = /c.t/;
+console.log(regex.test("cat")); // true
+console.log(regex.test("cut")); // true
+console.log(regex.test("cot")); // true
+console.log(regex.test("cart")); // false
+Here, the dot represents one character between c and t.
+
+# The backslash \
+So far, we've learned that the dot (.) has a special meaning in regex: it matches almost any single character.
+But what if you actually want to find a dot, such as the one in an email address or a website?
+For example:
+const regex = /gmail.com/;
+console.log(regex.test("gmail.com")); // true
+console.log(regex.test("gmail-com")); // true
+console.log(regex.test("gmailXcom")); // true
+You might expect only "gmail.com" to match, but all three return true.
+Why? Because the dot matches any single character.
+The solution is to escape the dot using a backslash (\).
+const regex = /gmail\.com/;
+console.log(regex.test("gmail.com")); // true
+console.log(regex.test("gmail-com")); // false
+console.log(regex.test("gmailXcom")); // false
+Now \. means: match an actual dot character.
+More examples
+Pattern	Meaning
+.	Any single character
+\.	An actual dot
+\?	An actual question mark
+\+	An actual plus sign
+\*	An actual asterisk
+\(	An actual opening parenthesis
+\)	An actual closing parenthesis
+The backslash tells regex: "Don't treat the next character as a special instruction. Treat it literally."
+
