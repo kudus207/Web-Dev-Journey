@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spinal Case Converter</title>
+</head>
+
+<body>
+    <h1>Implement a Spinal Case Converter</h1>
+    <script>
+        function spinalCase(str) {
+            // Match a lowercase letter followed by an uppercase letter
+            const regex = /([a-z])([A-Z])/g;
+
+            // Insert a hyphen between the two captured letters
+            const newStr = str.replace(regex, "$1-$2");
+
+            // Match all spaces and underscores
+            const regex2 = /[ _]/g;
+
+            // Replace separators with hyphens and convert to lowercase
+            const newStr2 = newStr.replace(regex2, "-").toLowerCase();
+
+            // Return the final transformed string
+            return newStr2;
+        }
+
+        console.log(spinalCase("thisIsSpinalTap"));
+        console.log(spinalCase("this Is Spinal Tap"));
+        console.log(spinalCase("The_Andy_Griffith_Show"));
+        console.log(spinalCase("Teletubbies say Eh-oh"));
+        console.log(spinalCase("AllThe-small Things"));
+    </script>
+</body>
+
+</html>
