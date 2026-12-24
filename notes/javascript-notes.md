@@ -2950,3 +2950,74 @@ JavaScript Regular Expressions (Regex)
 7. Capturing Groups and Backreferences: () captures part of a match; (?:...) groups without capturing. Use $1 or $2 in replace() and \1 or \2 inside regexes to reuse captured groups. Named groups use (?<name>...), with \k<name> inside regexes and $<name> in replacements.
 
 Remember: Regex is a way to describe a pattern so JavaScript can find, check, capture, or replace matching text.
+
+JavaScript Form Validation and Submission
+1. Form Validation
+The Constraint Validation API allows JavaScript to check whether form inputs satisfy HTML validation rules such as required, pattern, type, and minlength.
+- checkValidity() — Returns true if valid, otherwise false.
+- reportValidity() — Checks validity and displays an error message.
+- setCustomValidity("message") — Sets a custom error message.
+- setCustomValidity("") — Clears the custom error.
+- validity — Returns an object containing validation states.
+Common validity properties:
+- valueMissing — Required field is empty.
+- patternMismatch — Value doesn't match the regex pattern.
+- typeMismatch — Incorrect input type.
+- tooShort / tooLong — Invalid input length.
+- valid — All validation rules are satisfied.
+2. preventDefault()
+Stops the browser's default action without stopping the event itself.
+
+Common uses:
+- Preventing form submission and page reload.
+- Preventing link navigation.
+- Preventing checkbox toggling.
+- Preventing keyboard input.
+3. Form Submission (submit Event)
+A form can be submitted by clicking a submit button, pressing Enter, or using JavaScript methods.
+- requestSubmit() — Submits with validation and triggers the submit event.
+- submit() — Submits without validation or triggering the submit event.
+Form attributes:
+- action — Where the data is sent.
+- method — How the data is sent.
+  - GET — Retrieves data; appends form data to the URL.
+  - POST — Sends data in the request body.
+- name — Identifies the input data.
+- enctype — Determines how POST data is encoded.
+  - application/x-www-form-urlencoded — Default encoding.
+  - text/plain — Plain text.
+  - multipart/form-data — File uploads.
+Combined example
+const form = document.querySelector("form");
+const input = document.querySelector("input");
+
+input.addEventListener("input", (e) => {
+  // Clear previous custom error
+  e.target.setCustomValidity("");
+
+  // Check if the input is invalid
+  if (!e.target.checkValidity()) {
+    // Set a custom error message
+    e.target.setCustomValidity("Enter a valid value.");
+
+    // Display the error message
+    e.target.reportValidity();
+  }
+});
+
+form.addEventListener("submit", (e) => {
+  // Prevent default submission and page reload
+  e.preventDefault();
+
+  // Handle the submitted data
+  console.log(input.value);
+});
+
+
+Quick reminder:
+- checkValidity() → Check.
+- setCustomValidity() → Set error.
+- reportValidity() → Display error.
+- validity → Identify validation state.
+- preventDefault() → Stop default behavior.
+- submit → Handle form submission.
