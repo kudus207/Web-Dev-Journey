@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Sanitizer Sweep Process</title>
+</head>
+
+<body>
+    <h1>Implement the Data Sanitizer Sweep Process</h1>
+
+    <script>
+        // Sanitize a single log entry
+        function sanitizeLog(entry, disallowedCharacters) {
+            let sanitizedEntry = "";
+
+            // Loop through each character in the entry
+            for (let char of entry) {
+                // Replace disallowed characters with #
+                if (disallowedCharacters.includes(char)) {
+                    sanitizedEntry += "#";
+                } else {
+                    sanitizedEntry += char;
+                }
+            }
+
+            // Return the sanitized entry
+            return sanitizedEntry;
+        }
+
+        // Process and sanitize log entries
+        function cleanLogs(logs, disallowedCharacters) {
+            let sanitizedCount = 0;
+            let informationalCount = 0;
+
+            // Loop through each log entry
+            for (let entry of logs) {
+                // Stop processing if a fatal character is found
+                if (entry.includes("$")) {
+                    return "Sanitizing stopped. Failure Reason: Fatal character occurred.";
+                }
+
+                // Count informational entries without sanitizing
+                if (entry.startsWith("/")) {
+                    informationalCount++;
+                } else {
+                    // Sanitize and count regular entries
+                    sanitizeLog(entry, disallowedCharacters);
+                    sanitizedCount++;
+                }
+            }
+
+            // Return the sanitization summary
+            return `Total Entry Count: ${logs.length}. Sanitized Entry Count: ${sanitizedCount}. Informational Entry Count: ${informationalCount}. Finished sanitizing logs.`;
+        }
+
+        // Sample log entries
+        let logs_1 = [
+            "INFO: Server started on port 3000",
+            "DEBUG: user=admin token=abc123 connected",
+            "WARN: High memory usage detected at 87%"
+        ];
+
+        let logs_2 = [
+            "FATAL: System overload detected, shutting down",
+            "DEBUG: token=def456$ refreshed for session",
+            "ERROR: Null pointer exception in module auth"
+        ];
+
+        let logs_3 = [
+            "ERROR: Failed to connect to db, retry=3",
+            "DEBUG: api_key=XYZ789 used in request",
+            "/INFO: Cache cleared successfully",
+            "WARN: Disk usage at 92%, threshold=90%",
+            "/INFO: Disk usage stabilized"
+        ];
+
+        // Test sanitizeLog
+        console.log(sanitizeLog("DEBUG: Server started on port 3000", ["a", "S", "r", "t"]));
+        // DEBUG: #e#ve# s####ed on po## 3000
+
+        console.log(sanitizeLog("WARN: Disk usage at 92%, threshold=90%", ["a", "A", "d", "e"]));
+        // W#RN: Disk us#g# #t 92%, thr#shol#=90%.
+
+        console.log(sanitizeLog("TESTING: No Disallowed Characters", ["A", "b", "z", "Y"]));
+        // TESTING: No Disallowed Characters
+
+        // Test cleanLogs with regular entries
+        console.log(cleanLogs(logs_1, ["a", "A", "c", "T"]));
+        // Total Entry Count: 3. Sanitized Entry Count: 3. Informational Entry Count: 0. Finished sanitizing logs.
+
+        // Test cleanLogs with a fatal character
+        console.log(cleanLogs(logs_2, ["a", "A", "c", "T"]));
+        // Sanitizing stopped. Failure Reason: Fatal character occurred.
+
+        // Test cleanLogs with informational entries
+        console.log(cleanLogs(logs_3, ["a", "A", "c", "T"]));
+        // Total Entry Count: 5. Sanitized Entry Count: 3. Informational Entry Count: 2. Finished sanitizing logs.
+    </script>
+</body>
+
+</html>
