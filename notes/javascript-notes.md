@@ -3021,3 +3021,266 @@ Quick reminder:
 - validity → Identify validation state.
 - preventDefault() → Stop default behavior.
 - submit → Handle form submission.
+
+JavaScript Date Object 
+The JavaScript Date object is a built-in object used to create, access, manipulate and format dates and times.
+1. Creating Dates
+// Current date and time
+const now = new Date();
+
+// Create a date using a string
+const dateFromString = new Date("July 4, 1776 12:00:00");
+
+// Create a date using arguments
+const specificDate = new Date(2027, 0, 1, 12, 30, 0, 0);
+
+// Order: year, month, day, hours, minutes, seconds, milliseconds
+
+
+Important: Months are zero-indexed (January = 0, December = 11).
+2. Getting the Current Timestamp
+Date.now() returns the number of milliseconds since January 1, 1970, at midnight UTC (Unix epoch).
+console.log(Date.now());
+
+
+It returns a number, not a Date object.
+3. Getting Parts of a Date
+These methods retrieve specific information from a Date object.
+const now = new Date();
+
+console.log(now.getDate());      // Day of the month (1–31)
+console.log(now.getDay());       // Day of the week (0–6)
+console.log(now.getMonth());     // Month (0–11)
+console.log(now.getFullYear());  // Full year (e.g. 2027)
+console.log(now.getHours());     // Hours (0–23)
+console.log(now.getMinutes());   // Minutes (0–59)
+console.log(now.getSeconds());   // Seconds (0–59)
+console.log(now.getMilliseconds()); // Milliseconds (0–999)
+
+
+Important differences:
+- getDate() returns the day of the month.
+- getDay() returns the day of the week (Sunday = 0, Saturday = 6).
+- getMonth() returns a zero-based month, so add 1 for the normal month number.
+- Invalid dates return NaN when using getter methods.
+4. Formatting Dates
+JavaScript provides methods to convert Date objects into readable or standardized strings.
+
+toString()
+
+Converts a date into a string containing the local date, time and timezone.
+console.log(now.toString());
+
+
+toISOString()
+
+Converts a date into the ISO 8601 standard format using UTC.
+console.log(now.toISOString());
+
+
+Format: YYYY-MM-DDTHH:mm:ss.sssZ
+- T separates the date and time.
+- Z indicates UTC time.
+toLocaleDateString()
+
+Formats a date according to a particular language or region.
+console.log(now.toLocaleDateString("en-US")); // 1/2/2027
+console.log(now.toLocaleDateString("en-GB")); // 02/01/2027
+console.log(now.toLocaleDateString("fr-FR")); // 02/01/2027
+
+
+It accepts two optional parameters:
+date.toLocaleDateString(locales, options);
+
+
+- locales: Specifies the language or region.
+- options: An object that controls how the date is displayed.
+Example:
+const options = {
+  weekday: "long",
+  year: "numeric",
+  month: "long",
+  day: "numeric"
+};
+
+console.log(now.toLocaleDateString("en-GB", options));
+
+// Saturday, 2 January 2027
+
+
+Common formatting options:
+Property	Values
+weekday	"""long"", ""short"", ""narrow"""
+year	"""numeric"", ""2-digit"""
+month	"""long"", ""short"", ""narrow"", ""numeric"", ""2-digit"""
+day	"""numeric"", ""2-digit"""
+You can also format time using toLocaleTimeString() and both date and time using toLocaleString().
+console.log(now.toLocaleTimeString());
+console.log(now.toLocaleString());
+
+
+5. Quick Revision
+Method	Purpose
+new Date()	Creates a Date object
+Date.now()	Gets current timestamp in milliseconds
+getDate()	Gets day of the month
+getDay()	Gets day of the week
+getMonth()	Gets month (0–11)
+getFullYear()	Gets full year
+getHours()	Gets hours
+getMinutes()	Gets minutes
+getSeconds()	Gets seconds
+toString()	Converts date to local date/time string
+toISOString()	Converts date to standardized UTC string
+toLocaleDateString()	Formats date according to locale
+toLocaleTimeString()	Formats time according to locale
+toLocaleString()	Formats both date and time
+Final takeaway:
+- new Date() creates a date.
+- get...() methods retrieve parts of a date.
+- Date.now() gets a timestamp.
+- to...() methods format a date into a string.
+These are the fundamentals you need to understand before moving on to more advanced date manipulation in JavaScript.
+
+
+JavaScript Audio and Video APIs
+1. Audio Constructor
+The JavaScript Audio constructor creates an audio element that allows you to control sound using JavaScript.
+const audio = new Audio("music.mp3");
+
+audio.play();  // Plays the audio
+audio.pause(); // Pauses the audio
+
+
+Important properties and methods:
+- new Audio("music.mp3") – creates an audio element.
+- play() – starts or resumes playback.
+- pause() – pauses playback but remembers the current position.
+- currentTime = 0 – returns playback to the beginning.
+- src – sets or changes the audio source.
+- canPlayType() – checks whether the browser can likely play a particular media format.
+- controls = true – displays built-in audio controls.
+Note: There is no stop() method. To stop audio, use pause() and reset currentTime to 0.
+2. Audio/Video Formats and MIME Types
+MIME stands for Multipurpose Internet Mail Extensions. A MIME type tells the browser what kind of file it is handling.
+
+Examples:
+MIME type	File type
+audio/mpeg	MP3 audio
+audio/wav	WAV audio
+audio/ogg	OGG audio
+audio/mp4	MP4 audio
+video/mp4	MP4 video
+video/webm	WebM video
+application/json	JSON data
+text/html	HTML document
+You can provide multiple formats using <source> inside an audio or video element:
+<audio controls>
+  <source src="music.mp3" type="audio/mpeg">
+  <source src="music.ogg" type="audio/ogg">
+</audio>
+
+
+The browser chooses a format it supports.
+3. Codecs
+A codec is software or an algorithm used to encode and decode audio or video. Codecs often compress media to reduce file size.
+
+Examples:
+- H.264 – video codec.
+- VP8 – video codec.
+- Vorbis – audio codec.
+A MIME type can include codec information:
+<source
+  src="video.webm"
+  type='video/webm; codecs="vp8, vorbis"'
+>
+
+
+You can also check whether a media type is supported:
+MediaSource.isTypeSupported('video/webm; codecs="vp8"');
+
+
+Important distinction:
+- Format/container: Holds the media, e.g. MP4, WebM, OGG.
+- Codec: Encodes and decodes the media, e.g. H.264, VP8, Vorbis.
+- MIME type: Identifies the media type to the browser.
+4. HTMLMediaElement API
+The HTMLMediaElement API provides common methods, properties, and events for controlling both <audio> and <video> elements.
+
+Important methods:
+Method	Purpose
+play()	Starts playback.
+pause()	Pauses playback.
+fastSeek(seconds)	Moves playback to an approximate time.
+addTextTrack()	Adds a text track, such as subtitles or captions.
+Important events:
+Event	When it happens
+play	Media starts playing.
+pause	Media is paused.
+ended	Media finishes playing.
+waiting	Playback is waiting for more data.
+canplay	Media can begin playing.
+canplaythrough	Browser estimates it can play to the end without stopping for buffering.
+Remember: Methods control media; events let you respond to changes in playback.
+5. Media Capture and Streams API
+This API allows websites to access a user's camera and microphone after permission is granted.
+
+The main method is:
+navigator.mediaDevices.getUserMedia()
+
+
+Example:
+navigator.mediaDevices.getUserMedia({
+  audio: true,
+  video: true
+});
+
+
+- audio: true – requests microphone access.
+- video: true – requests camera access.
+- You can use false to disable either one.
+- You can provide additional constraints, such as video width and height.
+It returns a Promise and requires user permission. It generally requires a secure context, such as HTTPS or localhost.
+
+To display the live camera stream:
+video.srcObject = stream;
+video.play();
+
+
+Important distinction:
+- src – commonly used for media files.
+- srcObject – used for live media streams.
+6. Other Audio and Video APIs
+API	Purpose
+Screen Capture API	Captures the user's screen using getDisplayMedia().
+MediaStream Recording API	Records audio or video streams using MediaRecorder.
+Media Source Extensions (MSE)	Allows JavaScript to manage media data and provide it to audio/video elements for playback and streaming.
+Web Audio API	Creates, processes, and controls audio using JavaScript.
+Important methods and objects
+Screen Capture API:
+navigator.mediaDevices.getDisplayMedia({ video: true });
+
+
+Requests permission to capture the screen.
+
+MediaStream Recording API:
+const recorder = new MediaRecorder(stream);
+
+
+Creates a recorder for a media stream. The dataavailable event provides recorded data, usually as a Blob.
+
+Web Audio API:
+- AudioContext – manages audio processing.
+- AudioBuffer – stores audio data in memory.
+Quick Revision
+What you want to do	API or method
+Play audio	Audio() / play()
+Pause audio	pause()
+Reset audio	currentTime = 0
+Control audio and video elements	HTMLMediaElement
+Access camera and microphone	getUserMedia()
+Capture the screen	getDisplayMedia()
+Record a media stream	MediaRecorder
+Process audio	AudioContext
+Check media format support	canPlayType() / isTypeSupported()
+The main thing to remember: JavaScript provides different APIs for playing, controlling, capturing, recording, streaming, and processing audio and video. You don't need to memorize every method immediately; focus on understanding what each API is designed to do.
